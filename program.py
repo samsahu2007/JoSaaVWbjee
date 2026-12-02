@@ -6,5 +6,7 @@ class Program:
         self.meritList = meritList
         self.waitList : list[Candidate] = []
 
-    def sortList(self):
-        self.meritList.sort
+    def sortMeritList(self):
+        self.meritList.sort()
+
+    

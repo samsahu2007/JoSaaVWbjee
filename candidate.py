@@ -22,4 +22,6 @@ class Candidate:
     def setPrefList(self, pref:list[str]):
         self.prefList = pref
 
+    def __lt__(self, other):
+        return self.CRL < other.CRL
     
