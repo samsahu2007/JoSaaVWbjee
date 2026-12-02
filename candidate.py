@@ -1,9 +1,16 @@
+from __future__ import annotations
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from program import Program  # Only runs in your IDE/type-checker, sk
+
 class Candidate:
     def __init__(self, regN:str, CRL:int, pref:list[str]=[]):
         self.registration = regN
         self.CRL = CRL
         self.prefList = pref
         self.index = 0
+        self.allotedProgram = None
 
     def getReg(self):
         return self.registration
