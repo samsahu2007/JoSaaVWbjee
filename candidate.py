@@ -3,6 +3,7 @@ class Candidate:
         self.registration = regN
         self.CRL = CRL
         self.prefList = pref
+        self.index = 0
 
     def getReg(self):
         return self.registration
@@ -24,4 +25,7 @@ class Candidate:
 
     def __lt__(self, other):
         return self.CRL < other.CRL
+
+    def nextChoice(self):
+        self.index+=1
     
