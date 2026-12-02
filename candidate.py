@@ -1,16 +1,17 @@
 from __future__ import annotations
 from typing import TYPE_CHECKING
+from collections import deque
 
 if TYPE_CHECKING:
     from program import Program  # Only runs in your IDE/type-checker, sk
 
 class Candidate:
-    def __init__(self, regN:str, CRL:int, pref:list[str]=[]):
+    def __init__(self, regN:str, CRL:int, pref:list[Program]=[]):
         self.registration = regN
         self.CRL = CRL
         self.prefList = pref
         self.index = 0
-        self.allotedProgram = None
+        self.allotedProgram :Program = None
 
     def getReg(self):
         return self.registration
@@ -33,6 +34,16 @@ class Candidate:
     def __lt__(self, other):
         return self.CRL < other.CRL
 
-    def nextChoice(self):
+    def nextChoice(self, Q: deque[Program]):
         self.index+=1
+        if(self.index<len(self.prefList)):
+            Q.append((self, self.prefList[self.index]))
+        else:
+            self.allotedProgram = None
+
+    # def __str__(self):
+    #     return self.registration + str(self.CRL) + str(self.allotedProgram)
+
+    def __repr__(self) -> str:
+        return f"Candidate({self.registration}, CRL={self.CRL}, Program={self.allotedProgram.code if (self.allotedProgram!=None) else "None"})"
     
