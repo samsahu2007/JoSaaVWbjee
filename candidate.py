@@ -1,8 +1,8 @@
 class Candidate:
-    def __init__(self, regN:str, CRL:int):
+    def __init__(self, regN:str, CRL:int, pref:list[str]=[]):
         self.registration = regN
         self.CRL = CRL
-        self.prefList: list[str]=[]
+        self.prefList = pref
 
     def getReg(self):
         return self.registration
