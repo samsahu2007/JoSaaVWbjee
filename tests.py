@@ -25,6 +25,17 @@ def createUsers(createProgram):
 
     return {c1, c2, c3, c4, c5, c6, c7}
 
+def checkFairness(A: set[Candidate], alloc : Allocator):
+    for item in A:
+            if item.allotedProgram:
+                for i in range(0, item.index):
+                    assert item.prefList[i].minCutOff is not None
+                    assert item.prefList[i].minCutOff <= item.getCRL()
+            else:
+                for i in range(0, len(item.prefList)):
+                    assert item.prefList[i].minCutOff is not None
+                    assert item.prefList[i].minCutOff < item.getCRL()
+
 def test1(createProgram, createUsers):
     programs = createProgram
 
@@ -32,13 +43,4 @@ def test1(createProgram, createUsers):
     alloc = Allocator(A)
     alloc.doRoundAllocation()
 
-    for item in A:
-        index = 0
-        if item.allotedProgram:
-            for i in range(0, item.index):
-                assert item.prefList[i].minCutOff is not None
-                assert item.prefList[i].minCutOff <= item.getCRL()
-        else:
-            for i in range(0, len(item.prefList)):
-                assert item.prefList[i].minCutOff is not None
-                assert item.prefList[i].minCutOff < item.getCRL()
+    checkFairness(A, alloc)
