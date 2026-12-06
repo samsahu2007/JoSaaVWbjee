@@ -2,12 +2,13 @@ import pytest
 from candidate import Candidate
 from program import Program
 from allocator import Allocator
+import random
 
 @pytest.fixture
 def createProgram():
-    p1 = Program("MECH", 1)
-    p2 = Program("CST", 1)
-    p3 = Program("EE", 1)
+    p1 = Program("MECH", 50)
+    p2 = Program("CST", 30)
+    p3 = Program("EE", 40)
 
     return [p1, p2, p3]
 
@@ -24,6 +25,17 @@ def createUsers(createProgram):
     c7 = Candidate("035", 1200, [p1, p2, p3])
 
     return {c1, c2, c3, c4, c5, c6, c7}
+
+@pytest.fixture
+def createUsers2(createProgram):
+    A : set[Candidate] = set()
+
+    programs = createProgram
+    for i in range(0, 10000):
+        c = Candidate(str(i+1), 1000+ 2*i , random.sample(programs, k=3))
+        A.add(c)
+
+    return A
 
 def checkFairness(A: set[Candidate], alloc : Allocator):
     for item in A:
@@ -43,4 +55,13 @@ def test1(createProgram, createUsers):
     alloc = Allocator(A)
     alloc.doRoundAllocation()
 
+    checkFairness(A, alloc)
+
+def test2(createProgram, createUsers2):
+    programs = createProgram
+    
+    A = createUsers2
+    alloc = Allocator(A)
+    alloc.doRoundAllocation()
+    
     checkFairness(A, alloc)
