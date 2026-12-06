@@ -3,8 +3,8 @@ from program import Program
 from collections import deque
 
 class Allocator:
-    def __init__(self, A = set(Candidate)):
-        self.A = A
+    def __init__(self, A: set[Candidate] | None = None):
+        self.A = A if A is not None else set()
         self.Q: deque[(Candidate, Program)] = deque()
 
     def populateQ(self):
@@ -12,6 +12,7 @@ class Allocator:
             self.Q.append((items, items.prefList[items.index]))
 
     def doRoundAllocation(self):
+        self.populateQ()
         i_x=0
         while len(self.Q)!=0:
             c, p = self.Q.popleft()
