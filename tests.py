@@ -93,7 +93,7 @@ def testResetAlloc(createProgram2, createUsers2):
     programs = createProgram2
         
     A = createUsers2
-    alloc = Allocator(A)
+    alloc = Allocator(A, programs)
     alloc.doRoundAllocation()
         
     alloc.reset()

@@ -13,7 +13,7 @@ class Program:
         self.prevMinCutOff = None
 
     def reset(self):
-        self.prevMinCutOff = self.minCutOff()
+        self.prevMinCutOff = self.minCutOff
         self.waitList = []
 
     @property
@@ -29,28 +29,16 @@ class Program:
         implementation cant handle same rank holders withput causing justifiable envy. Other
         option is to introduce supernumerary seats.
         """
-        if(len(self.waitList) < self.capacity):
-            bisect.insort(self.waitList, cand)     ##hence waitList is always sorted based on CRL
-            cand.allotedProgram = self
-        elif(len(self.waitList) == self.capacity and cand.getCRL() < self.waitList[self.capacity -1].getCRL()):
-            c = self.waitList.pop(self.capacity-1)
+        bisect.insort(self.waitList, cand)     ##hence waitList is always sorted based on CRL
+        cand.allotedProgram = self
+        cutoff = self.prevMinCutOff if self.prevMinCutOff else 0
+        while(len(self.waitList) > self.capacity and self.waitList[-1].getCRL() > (cutoff)):
+            c = self.waitList.pop()
             c.allotedProgram = None
             c.nextChoice(Q)
-            bisect.insort(self.waitList, cand)
-            cand.allotedProgram = self
-        else:
-            for i in range(len(self.waitList) - 1, -1, -1):
-                item = self.waitList[i]
-                if item.getCRL() == cand.getCRL():
-                    item.nextChoice(Q)
-                    item.allotedProgram = None       
-                    self.waitList.pop(i)
-
-            cand.allotedProgram = None
-            cand.nextChoice(Q)
 
     def getVacancies(self):
         return self.capacity - len(self.waitList)
 
     def __repr__(self):
-        return f"Name: {self.code}, Strength={str(self.capacity)}, Candidates: {str(self.waitList)}, MinCutOff: {str(self.minCutOff())}"
+        return f"Name: {self.code}, Strength={str(self.capacity)}, Candidates: {str(self.waitList)}, MinCutOff: {str(self.minCutOff)}"
