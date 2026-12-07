@@ -10,6 +10,9 @@ class Program:
         self.capacity = capacity
         self.minCutOff = None
 
+    def reset(self):
+        self.waitList = []
+
     def getMinCutOff(self):
         return self.minCutOff
 

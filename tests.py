@@ -62,7 +62,7 @@ def checkFairness(A: set[Candidate], alloc : Allocator):
                     assert item.prefList[i].minCutOff < item.getCRL()
 
 def checkVacancies(programs):    
-    """Checks after a round of seat allocation where each program is fully alloted
+    """Checks after a round of seat allocation whether each program is fully alloted
     WARNING: If we had two candidates of same rank applying to a program where only
     one seat is vacant, both will be rejected...resulting in a vacancy which is valid.
     Hence non-vacancy is not guaranteed"""
@@ -78,6 +78,7 @@ def test1(createProgram, createUsers):
 
     checkFairness(A, alloc)
     checkVacancies(programs) 
+    alloc.reset()
 
 def test2(createProgram2, createUsers2):
     programs = createProgram2
@@ -88,3 +89,7 @@ def test2(createProgram2, createUsers2):
     
     checkFairness(A, alloc)
     checkVacancies(programs)
+    alloc.reset()
+
+def testResetAlloc():
+    raise NotImplementedError

@@ -13,6 +13,10 @@ class Candidate:
         self.index = 0
         self.allotedProgram :Program = None
 
+    def reset(self):
+        self.index = 0
+        self.allotedProgram = None
+
     def getReg(self):
         return self.registration
 
