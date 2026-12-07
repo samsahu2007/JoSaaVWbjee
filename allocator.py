@@ -9,7 +9,8 @@ class Allocator:
 
     def populateQ(self):
         for items in self.A:
-            self.Q.append((items, items.prefList[items.index]))
+            if items.prefList:
+                self.Q.append((items, items.prefList[items.index]))
 
     def doRoundAllocation(self):
         self.populateQ()

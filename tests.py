@@ -4,13 +4,26 @@ from program import Program
 from allocator import Allocator
 import random
 
+random.seed(42)  
+
 @pytest.fixture
 def createProgram():
-    p1 = Program("MECH", 50)
-    p2 = Program("CST", 30)
-    p3 = Program("EE", 40)
+    p1 = Program("MECH", 1)
+    p2 = Program("CST", 1)
+    p3 = Program("EE", 1)
 
     return [p1, p2, p3]
+
+@pytest.fixture
+def createProgram2():
+    cllg = ["IITM", "IITB", "IITK", "IITKGP", "IITD", "NITW", "NITK", "NITD"]
+    branchSeats = [("CST", 30), ("EE", 50) , ("ETC", 50), ("MECH", 80), ("CIVIL", 80)]
+    programs=[]
+    for insti in cllg:
+        for item in branchSeats:
+            programs.append(Program(str(insti+" "+item[0]), item[1]))
+
+    return programs
 
 @pytest.fixture
 def createUsers(createProgram):
@@ -27,12 +40,12 @@ def createUsers(createProgram):
     return {c1, c2, c3, c4, c5, c6, c7}
 
 @pytest.fixture
-def createUsers2(createProgram):
+def createUsers2(createProgram2):
     A : set[Candidate] = set()
 
-    programs = createProgram
+    programs = createProgram2
     for i in range(0, 10000):
-        c = Candidate(str(i+1), 1000+ 2*i , random.sample(programs, k=3))
+        c = Candidate(str(i+1), 1+ 2*i , random.sample(programs, k=4))
         A.add(c)
 
     return A
@@ -48,6 +61,14 @@ def checkFairness(A: set[Candidate], alloc : Allocator):
                     assert item.prefList[i].minCutOff is not None
                     assert item.prefList[i].minCutOff < item.getCRL()
 
+def checkVacancies(programs):    
+    """Checks after a round of seat allocation where each program is fully alloted
+    WARNING: If we had two candidates of same rank applying to a program where only
+    one seat is vacant, both will be rejected...resulting in a vacancy which is valid.
+    Hence non-vacancy is not guaranteed"""
+    for program in programs:
+        assert program.getVacancies() == 0
+
 def test1(createProgram, createUsers):
     programs = createProgram
 
@@ -56,12 +77,14 @@ def test1(createProgram, createUsers):
     alloc.doRoundAllocation()
 
     checkFairness(A, alloc)
+    checkVacancies(programs) 
 
-def test2(createProgram, createUsers2):
-    programs = createProgram
+def test2(createProgram2, createUsers2):
+    programs = createProgram2
     
     A = createUsers2
     alloc = Allocator(A)
     alloc.doRoundAllocation()
     
     checkFairness(A, alloc)
+    checkVacancies(programs)

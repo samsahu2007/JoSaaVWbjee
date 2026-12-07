@@ -40,6 +40,8 @@ class Program:
             cand.nextChoice(Q)
             self.minCutOff = self.waitList[-1].getCRL() if self.waitList else None
 
+    def getVacancies(self):
+        return self.capacity - len(self.waitList)
 
     def __repr__(self):
         return f"Name: {self.code}, Strength={str(self.capacity)}, Candidates: {str(self.waitList)}, MinCutOff: {str(self.minCutOff)}"
