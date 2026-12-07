@@ -53,6 +53,7 @@ def createUsers2(createProgram2):
 def checkFairness(A: set[Candidate], alloc : Allocator):
     for item in A:
             if item.allotedProgram:
+                assert item.allotedProgram in item.getPrefList()
                 for i in range(0, item.index):
                     assert item.prefList[i].minCutOff is not None
                     assert item.prefList[i].minCutOff <= item.getCRL()
@@ -62,12 +63,9 @@ def checkFairness(A: set[Candidate], alloc : Allocator):
                     assert item.prefList[i].minCutOff < item.getCRL()
 
 def checkVacancies(programs):    
-    """Checks after a round of seat allocation whether each program is fully alloted
-    WARNING: If we had two candidates of same rank applying to a program where only
-    one seat is vacant, both will be rejected...resulting in a vacancy which is valid.
-    Hence non-vacancy is not guaranteed"""
+    """Checks after a round of seat allocation whether each program is not oversubscribed"""
     for program in programs:
-        assert program.getVacancies() == 0
+        assert program.getVacancies() >= 0
 
 def test1(createProgram, createUsers):
     programs = createProgram
