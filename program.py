@@ -7,6 +7,8 @@ class Program:
         self.code = code
         self.meritList = meritList
         self.waitList : list[Candidate] = []
+        if(self.capacity <= 0):
+            raise ValueError("Capacity of a program cannot be less than equal to zero.")
         self.capacity = capacity
         self.minCutOff = None
 
@@ -20,6 +22,11 @@ class Program:
         self.meritList.sort()
 
     def addWaitList(self, cand: Candidate, Q: deque):
+        """
+        WARNING: Since we remove same rank holders if sufficient seats are not there, this 
+        implementation cant handle same rank holders withput causing justifiable envy. Other
+        option is to introduce supernumerary seats.
+        """
         if(len(self.waitList) < self.capacity):
             bisect.insort(self.waitList, cand)     ##hence waitList is always sorted based on CRL
             cand.allotedProgram = self
