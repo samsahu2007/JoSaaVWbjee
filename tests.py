@@ -91,5 +91,17 @@ def test2(createProgram2, createUsers2):
     checkVacancies(programs)
     alloc.reset()
 
-def testResetAlloc():
-    raise NotImplementedError
+def testResetAlloc(createProgram2, createUsers2):
+    programs = createProgram2
+        
+    A = createUsers2
+    alloc = Allocator(A)
+    alloc.doRoundAllocation()
+        
+    alloc.reset()
+    for candidate in A:
+        assert candidate.index == 0
+        assert candidate.allotedProgram == None
+
+    for program in programs:
+        assert program.waitList == []

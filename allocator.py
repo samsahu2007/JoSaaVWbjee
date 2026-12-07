@@ -24,4 +24,4 @@ class Allocator:
         for cand in self.A:
             if cand.allotedProgram:
                 cand.allotedProgram.waitList.remove(cand)
-            cand.reset
+            cand.reset()
