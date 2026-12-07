@@ -6,7 +6,7 @@ if TYPE_CHECKING:
     from program import Program  # Only runs in your IDE/type-checker, sk
 
 class Candidate:
-    def __init__(self, regN:str, CRL:int, pref:list[Program]=[]):
+    def __init__(self, regN:str, CRL:int, pref:list[Program] | None = None):
         self.registration = regN
         self.CRL = CRL
         self.prefList = pref
