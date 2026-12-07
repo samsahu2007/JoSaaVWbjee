@@ -23,8 +23,6 @@ class Allocator:
                 self.Q.append((items, items.prefList[items.index]))
 
     def doRoundAllocation(self):
-        for program in self.programs:
-            program.prevMinCutOff = program.minCutOff
         self.populateQ()
         i_x=0
         while len(self.Q)!=0:

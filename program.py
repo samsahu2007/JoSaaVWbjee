@@ -24,11 +24,6 @@ class Program:
         self.meritList.sort()
 
     def addWaitList(self, cand: Candidate, Q: deque):
-        """
-        WARNING: Since we remove same rank holders if sufficient seats are not there, this 
-        implementation cant handle same rank holders withput causing justifiable envy. Other
-        option is to introduce supernumerary seats.
-        """
         bisect.insort(self.waitList, cand)     ##hence waitList is always sorted based on CRL
         cand.allotedProgram = self
         cutoff = self.prevMinCutOff if self.prevMinCutOff else 0
