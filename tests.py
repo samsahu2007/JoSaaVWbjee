@@ -35,9 +35,8 @@ def createUsers(createProgram):
     c4 = Candidate("013", 1800, [p2, p3, p1])
     c5 = Candidate("025", 1200, [p3, p2, p1])
     c6 = Candidate("029", 1100, [p1, p3, p2])
-    c7 = Candidate("035", 1200, [p1, p2, p3])
 
-    return {c1, c2, c3, c4, c5, c6, c7}
+    return {c1, c2, c3, c4, c5, c6}
 
 @pytest.fixture
 def createUsers2(createProgram2):
@@ -88,6 +87,19 @@ def test2(createProgram2, createUsers2):
     checkFairness(A, alloc)
     checkVacancies(programs)
     alloc.reset()
+
+def testZeroSeatPrograms(createUsers):
+    with pytest.raises(ValueError):
+        Program("IITM CST", 0)
+
+def testDuplicates(createProgram, createUsers):
+    p1, p2, p3 = createProgram
+    users = createUsers
+    users.add(Candidate("045", 1200, [p2,p1,p3]))
+
+    A = createUsers
+    with pytest.raises(ValueError):
+        Allocator(A)
 
 def testResetAlloc(createProgram2, createUsers2):
     programs = createProgram2

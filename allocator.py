@@ -4,9 +4,18 @@ from collections import deque
 
 class Allocator:
     def __init__(self, A: set[Candidate] | None = None, programs: list[Program] | None = None):
+        self.checkDuplicates(A)
         self.A = A if A is not None else set()
         self.Q: deque[(Candidate, Program)] = deque()
         self.programs = programs if programs is not None else []
+
+    def checkDuplicates(self, A):
+        rankCount = set()
+        for cand in A:
+            if cand.getCRL() in rankCount:
+                raise ValueError("Two candidates with same rank found")
+            else:
+                rankCount.add(cand.getCRL())
 
     def populateQ(self):
         for items in self.A:
