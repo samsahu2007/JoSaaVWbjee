@@ -13,6 +13,7 @@ class Program:
         self.prevMinCutOff = None
 
     def reset(self):
+        self.prevMinCutOff = self.minCutOff()
         self.waitList = []
 
     @property

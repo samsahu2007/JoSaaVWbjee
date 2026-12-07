@@ -3,9 +3,10 @@ from program import Program
 from collections import deque
 
 class Allocator:
-    def __init__(self, A: set[Candidate] | None = None):
+    def __init__(self, A: set[Candidate] | None = None, programs: list[Program] | None = None):
         self.A = A if A is not None else set()
         self.Q: deque[(Candidate, Program)] = deque()
+        self.programs = programs if programs is not None else []
 
     def populateQ(self):
         for items in self.A:
@@ -13,6 +14,8 @@ class Allocator:
                 self.Q.append((items, items.prefList[items.index]))
 
     def doRoundAllocation(self):
+        for program in self.programs:
+            program.prevMinCutOff = program.minCutOff
         self.populateQ()
         i_x=0
         while len(self.Q)!=0:
@@ -21,7 +24,7 @@ class Allocator:
             i_x+=1
 
     def reset(self):
+        for program in self.programs:
+            program.reset()
         for cand in self.A:
-            if cand.allotedProgram:
-                cand.allotedProgram.waitList.remove(cand)
             cand.reset()
