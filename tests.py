@@ -49,17 +49,23 @@ def createUsers2(createProgram2):
 
     return A
 
+def checkMinCutOff(program):
+    if program.waitList:
+        return program.waitList[-1].getCRL()
+    else:
+        return None
+
 def checkFairness(A: set[Candidate], alloc : Allocator):
     for item in A:
             if item.allotedProgram:
                 assert item.allotedProgram in item.getPrefList()
                 for i in range(0, item.index):
-                    assert item.prefList[i].minCutOff is not None
-                    assert item.prefList[i].minCutOff <= item.getCRL()
+                    assert checkMinCutOff(item.prefList[i]) is not None
+                    assert checkMinCutOff(item.prefList[i]) < item.getCRL()
             else:
                 for i in range(0, len(item.prefList)):
-                    assert item.prefList[i].minCutOff is not None
-                    assert item.prefList[i].minCutOff < item.getCRL()
+                    assert checkMinCutOff(item.prefList[i]) is not None
+                    assert checkMinCutOff(item.prefList[i]) < item.getCRL()
 
 def checkVacancies(programs):    
     """Checks after a round of seat allocation whether each program is not oversubscribed"""
@@ -70,7 +76,7 @@ def test1(createProgram, createUsers):
     programs = createProgram
 
     A = createUsers
-    alloc = Allocator(A)
+    alloc = Allocator(A, programs)
     alloc.doRoundAllocation()
 
     checkFairness(A, alloc)
@@ -81,7 +87,7 @@ def test2(createProgram2, createUsers2):
     programs = createProgram2
     
     A = createUsers2
-    alloc = Allocator(A)
+    alloc = Allocator(A, programs)
     alloc.doRoundAllocation()
     
     checkFairness(A, alloc)
@@ -99,7 +105,7 @@ def testDuplicates(createProgram, createUsers):
 
     A = createUsers
     with pytest.raises(ValueError):
-        Allocator(A)
+        Allocator(A, [p1, p2, p3])
 
 def testResetAlloc(createProgram2, createUsers2):
     programs = createProgram2

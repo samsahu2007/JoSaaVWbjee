@@ -40,7 +40,7 @@ class Candidate:
 
     def nextChoice(self, Q: deque[Program]):
         self.index+=1
-        if(self.index<len(self.prefList)):
+        if(self.prefList and self.index<len(self.prefList)):
             Q.append((self, self.prefList[self.index]))
         else:
             self.allotedProgram = None
