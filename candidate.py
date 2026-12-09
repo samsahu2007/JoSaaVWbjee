@@ -9,7 +9,7 @@ class Candidate:
     def __init__(self, regN:str, CRL:int, pref:list[Program] | None = None):
         self.registration = regN
         self.CRL = CRL
-        self.prefList = pref
+        self.prefList = pref if pref is not None else []
         self.index = 0
         self.allotedProgram :Program = None
 

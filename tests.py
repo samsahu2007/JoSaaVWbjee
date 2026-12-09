@@ -49,23 +49,33 @@ def createUsers2(createProgram2):
 
     return A
 
-def checkMinCutOff(program):
-    if program.waitList:
-        return program.waitList[-1].getCRL()
-    else:
-        return None
+def checkMinCutOff(A, ProgramList):
+    progCutOff = {}
+    for candidate in A:
+        program = candidate.allotedProgram
+        if program:
+            if program in progCutOff and candidate.getCRL() > progCutOff[program]:
+                progCutOff[program] = candidate.getCRL()
+            elif program not in progCutOff:
+                progCutOff[program] = candidate.getCRL()
+
+    for prog in ProgramList:
+        if prog.minCutOff :
+            assert prog.minCutOff == progCutOff[prog]
+        elif not prog.minCutOff:
+            assert prog not in progCutOff
 
 def checkFairness(A: set[Candidate], alloc : Allocator):
     for item in A:
             if item.allotedProgram:
                 assert item.allotedProgram in item.getPrefList()
                 for i in range(0, item.index):
-                    assert checkMinCutOff(item.prefList[i]) is not None
-                    assert checkMinCutOff(item.prefList[i]) < item.getCRL()
+                    assert item.prefList[i].minCutOff is not None
+                    assert item.prefList[i].minCutOff < item.getCRL()
             else:
                 for i in range(0, len(item.prefList)):
-                    assert checkMinCutOff(item.prefList[i]) is not None
-                    assert checkMinCutOff(item.prefList[i]) < item.getCRL()
+                    assert item.prefList[i].minCutOff is not None
+                    assert item.prefList[i].minCutOff < item.getCRL()
 
 def checkVacancies(programs):    
     """Checks after a round of seat allocation whether each program is not oversubscribed"""
@@ -79,6 +89,7 @@ def test1(createProgram, createUsers):
     alloc = Allocator(A, programs)
     alloc.doRoundAllocation()
 
+    checkMinCutOff(A, programs)
     checkFairness(A, alloc)
     checkVacancies(programs) 
     alloc.reset()
@@ -89,7 +100,8 @@ def test2(createProgram2, createUsers2):
     A = createUsers2
     alloc = Allocator(A, programs)
     alloc.doRoundAllocation()
-    
+
+    checkMinCutOff(A, programs)
     checkFairness(A, alloc)
     checkVacancies(programs)
     alloc.reset()
@@ -113,7 +125,9 @@ def testResetAlloc(createProgram2, createUsers2):
     A = createUsers2
     alloc = Allocator(A, programs)
     alloc.doRoundAllocation()
-        
+
+    checkMinCutOff(A, programs)
+    
     alloc.reset()
     for candidate in A:
         assert candidate.index == 0
